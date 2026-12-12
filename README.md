@@ -8,9 +8,9 @@ Everything website-related lives in this repo. Bootcamp labs stay in
 ## Layout
 
 ```
-index.html               redirects to the bootcamp page for now
+index.html               the AI Infrastructure Bootcamp page (the homepage for now)
 404.html                 page shown for broken links
-ai-infra-bootcamp/       the AI Infrastructure Bootcamp page
+ai-infra-bootcamp/       redirects old /ai-infra-bootcamp/ links to the homepage
 assets/                  logos and images, shared by every page
 fonts/                   Clarity City (keep LICENSE-ClarityCity.txt with the fonts)
 ```
@@ -21,7 +21,7 @@ served at `/kcd-kaduna-2027/`.
 ## Updating the bootcamp page
 
 Speakers, registration links and recordings come from the `SESSIONS` list at
-the bottom of `ai-infra-bootcamp/index.html`. Fill in a field, commit, push:
+the bottom of `index.html`. Fill in a field, commit, push:
 the site updates in about a minute.
 
 ```bash
