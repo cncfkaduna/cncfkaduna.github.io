@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Infrastructure Bootcamp · CNCG Kaduna</title>
+<meta name="description" content="A free, 8-week programme from CNCG Kaduna that takes cloud engineers to AI infrastructure engineers. Saturdays, 16 January to 6 March 2027, online.">
+<meta name="theme-color" content="#EEF7FF">
+<meta property="og:title" content="AI Infrastructure Bootcamp · CNCG Kaduna">
+<meta property="og:description" content="Free, 8 weeks, online. Saturdays from 16 January 2027. From cloud engineer to AI infrastructure engineer.">
+<meta property="og:image" content="/assets/cncg-kaduna.png">
+<link rel="icon" href="/assets/cncg-kaduna.png">
+<link rel="preload" href="/fonts/ClarityCity-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Clarity City";src:url("/fonts/ClarityCity-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Clarity City";src:url("/fonts/ClarityCity-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Clarity City";src:url("/fonts/ClarityCity-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Clarity City";src:url("/fonts/ClarityCity-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Clarity City";src:url("/fonts/ClarityCity-ExtraBold.woff2") format("woff2");font-weight:800;font-display:swap}
+
+:root{
+  --text:#000; --text-muted:#3c4148; --bg:#fff; --surface:#EEF7FF; --line:#c9d6e3;
+  --accent:#0086FF; --accent-soft:#93EAFF; --ink:#000;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Clarity City",system-ui,sans-serif;font-weight:500;font-size:1.0625rem;line-height:1.5;color:var(--text);background:var(--bg)}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible{outline-color:#fff}
+::selection{background:var(--accent-soft);color:#000}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s5)}
+.measure{max-width:65ch}
+
+/* header */
+.top{background:var(--surface)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);padding-top:var(--s4);padding-bottom:var(--s4);flex-wrap:wrap}
+.logos{display:flex;align-items:center;gap:var(--s5)}
+.logos .cncg{width:96px;height:96px}
+.logos .rule{width:2px;height:48px;background:var(--line)}
+.logos .cncf{width:170px;height:auto}
+nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap}
+nav a{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+nav a:hover{text-decoration:underline}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--s5);font:inherit;font-weight:700;font-size:1.0625rem;text-decoration:none;cursor:pointer;border:0;background:var(--accent);color:#000;transition:background-color .2s ease,transform .2s ease}
+.btn:hover{background:#000;color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn.small{min-height:44px;padding:0 var(--s4)}
+.dark .btn:hover{background:#fff;color:#000}
+
+/* hero */
+.hero{background:var(--surface);padding:var(--s7) 0 var(--s9)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s7);align-items:center}
+.hero h1{font-weight:800;font-size:clamp(3rem,7vw,5.75rem);line-height:1.0;letter-spacing:-0.02em}
+.hero .lead{margin-top:var(--s5);font-size:1.3125rem;line-height:1.45;max-width:34ch}
+.hero .facts{margin-top:var(--s5);font-weight:700;font-size:1.25rem}
+.hero .actions{margin-top:var(--s6);display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}
+.hero .actions a.text{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.emblem{max-width:460px;width:100%;justify-self:center}
+
+/* sections */
+section{padding:var(--s9) 0}
+section h2{font-weight:800;font-size:clamp(2rem,4vw,3rem);line-height:1.08;letter-spacing:-0.01em}
+section .intro{margin-top:var(--s4);font-size:1.1875rem;color:var(--text-muted)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8)}
+.two p+p{margin-top:var(--s4)}
+.pull{font-weight:800;font-size:1.75rem;line-height:1.2;margin-top:var(--s5);max-width:22ch}
+
+/* schedule */
+.weeks{list-style:none;margin:var(--s7) 0 0;padding:0}
+.weeks li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--s5);padding:var(--s6) 0;border-top:1px solid var(--line)}
+.weeks li:last-child{border-bottom:1px solid var(--line)}
+.weeks time{font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.weeks .wk{display:block;font-weight:600;font-size:.9375rem;color:var(--text-muted);margin-top:var(--s1)}
+.weeks h3{font-weight:700;font-size:1.375rem;line-height:1.25}
+.weeks p{margin-top:var(--s2);color:var(--text-muted);max-width:68ch}
+
+/* who */
+.who{background:var(--surface)}
+.plain{background:#fff}
+.who ul{margin:var(--s5) 0 0;padding-left:1.2em}
+.who li+li{margin-top:var(--s3)}
+
+/* join */
+.dark{background:#000;color:#fff}
+.dark .intro{color:#d4dbe3}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s7);align-items:end}
+.join .steps{margin:var(--s5) 0 0;padding-left:1.4em}
+.join .steps li+li{margin-top:var(--s3)}
+.join .side{display:flex;flex-direction:column;gap:var(--s4);align-items:flex-start}
+.join .side a.text{font-weight:600;color:#93EAFF;min-height:44px;display:inline-flex;align-items:center}
+.join .side a.text:hover{color:#fff}
+
+footer{padding:var(--s7) 0;font-size:.9375rem;color:var(--text-muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s5);flex-wrap:wrap}
+footer a{font-weight:600}
+
+
+/* speakers */
+.speakers{list-style:none;margin:var(--s7) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5)}
+.speakers li+li{margin-top:0}
+.speakers li{background:#fff;padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3)}
+.speakers .photo{width:88px;height:88px;object-fit:cover;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.75rem}
+.speakers .when{font-weight:700;font-size:.9375rem;color:var(--text-muted)}
+.speakers .name{font-weight:800;font-size:1.25rem;line-height:1.2}
+.speakers .role{color:var(--text-muted);font-size:.9375rem}
+.speakers .topic{font-size:.9375rem}
+/* session actions */
+.week-actions{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4)}
+.week-actions .status{font-weight:600;font-size:.9375rem;color:var(--text-muted)}
+.btn.line{background:transparent;color:#000;box-shadow:inset 0 0 0 2px #000}
+.btn.line:hover{background:#000;color:#fff}
+.next{background:var(--surface);padding:var(--s6)}
+.next .label{font-weight:700;font-size:.9375rem;color:var(--text-muted)}
+.next .next-title{font-weight:800;font-size:1.5rem;line-height:1.25;margin-top:var(--s2)}
+.next .note{margin-top:var(--s5);font-size:.9375rem;color:var(--text-muted)}
+@media (max-width:1000px){.speakers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.speakers{grid-template-columns:minmax(0,1fr)}}
+
+@media (max-width:860px){
+  .hero .wrap,.two,.join .wrap{grid-template-columns:minmax(0,1fr)}
+  .emblem{max-width:260px;justify-self:start}
+  nav .btn{display:none}
+  .weeks li{grid-template-columns:minmax(0,1fr);gap:var(--s2)}
+  section{padding:var(--s8) 0}
+  .logos .cncg{width:72px;height:72px}
+  .logos .cncf{width:130px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logos" href="https://ocgroups.dev/cncf/group/b5yznbu" aria-label="Cloud Native Kaduna community page">
+      <img class="cncg" src="/assets/cncg-kaduna.png" width="96" height="96" alt="Cloud Native Community Groups Kaduna">
+      <span class="rule" aria-hidden="true"></span>
+      <img class="cncf" src="/assets/cncf.png" width="1663" height="317" alt="Cloud Native Computing Foundation">
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#programme">Programme</a></li>
+        <li><a href="#speakers">Speakers</a></li>
+        <li><a href="#sessions">Sessions</a></li>
+        <li><a href="#who">Who it's for</a></li>
+        <li><a class="btn small" href="#join">Join for updates</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>AI Infrastructure Bootcamp</h1>
+        <p class="lead">A free, 8-week path from cloud engineer to AI infrastructure engineer, from CNCG Kaduna.</p>
+        <p class="facts">Online, every Saturday from 16 January to 6 March 2027.</p>
+        <div class="actions">
+          <a class="btn" href="https://ocgroups.dev/cncf/group/b5yznbu">Join CNCG Kaduna for updates</a>
+          <a class="text" href="#programme">See the 8 weeks</a>
+        </div>
+      </div>
+      <div class="emblem">
+        <svg viewBox="20 20 560 560" role="img" aria-label="Lugard Hall, Kaduna, on its roundabout, with the Arewa knot on the dome"><circle cx="300" cy="300" r="240" fill="none" stroke="#93EAFF" stroke-width="56"/><circle cx="300" cy="300" r="240" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="22 18"/><rect x="132" y="398" width="336" height="24" fill="#000"/><rect x="140" y="330" width="320" height="68" fill="#0086FF"/><rect x="156" y="346" width="14" height="40" fill="#fff"/><rect x="190" y="346" width="14" height="40" fill="#fff"/><rect x="224" y="346" width="14" height="40" fill="#fff"/><rect x="360" y="346" width="14" height="40" fill="#fff"/><rect x="394" y="346" width="14" height="40" fill="#fff"/><rect x="428" y="346" width="14" height="40" fill="#fff"/><rect x="240" y="240" width="120" height="158" fill="#000"/><rect x="258" y="310" width="32" height="88" fill="#0086FF"/><rect x="310" y="310" width="32" height="88" fill="#0086FF"/><path d="M236 240 A64 64 0 0 1 364 240 Z" fill="#0086FF"/><image href="/assets/arewa-knot.png" x="274" y="186" width="52" height="52"/><rect x="294" y="158" width="12" height="20" fill="#000"/><rect x="140" y="322" width="320" height="8" fill="#000"/><rect x="232" y="232" width="136" height="8" fill="#000"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="why">
+    <div class="wrap two">
+      <div>
+        <h2 id="why">A clear way in</h2>
+        <p class="pull">The people best placed to run AI infrastructure already run Kubernetes.</p>
+      </div>
+      <div class="measure">
+        <p>There’s a lot of buzz around AI infrastructure, but no clear way in. Most engineers piece it together from scattered tutorials and whatever tool is trending that week, and miss the basics underneath. Very little learning material is made for infrastructure engineers in Africa.</p>
+        <p>Each Saturday, a different engineer who does this work every day walks you through one piece: how GPUs work, how a model turns a prompt into tokens, what’s inside vLLM and SGLang, and how to run it all on Kubernetes.</p>
+        <p>You won’t just watch. Every week has a hands-on lab, and you build one project across all 8 weeks: a single model on a single GPU that you benchmark, tune, move onto Kubernetes, scale and monitor. The rule throughout is measure before you tune.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="programme" aria-labelledby="programme-h" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="programme-h">What we’ll cover</h2>
+      <p class="intro measure">One topic a week, one lab a week, one project that grows the whole way through.</p>
+      <ol class="weeks">
+        <li data-week="1"><div><time datetime="2027-01-16">16 Jan</time><span class="wk">Week 1</span></div><div><h3>GPU hardware and your first deployment</h3><p>What a GPU is made of, why memory bandwidth matters as much as raw compute, and how to tell if a model will fit on a card. You deploy your first model with vLLM, call it like the OpenAI API, and record a baseline benchmark. This becomes your project for the next 7 weeks.</p><div class="week-actions" aria-live="polite"></div></div></li>
+        <li data-week="2"><div><time datetime="2027-01-23">23 Jan</time><span class="wk">Week 2</span></div><div><h3>How LLMs generate tokens</h3><p>How a model turns a prompt into text, one token at a time: prefill (reading the prompt) and decode (writing the answer), and why decode is limited by how fast the GPU can read memory, not how fast it can compute. You work out your GPU’s theoretical speed limit and compare it with your real numbers.</p><div class="week-actions" aria-live="polite"></div></div></li>
+        <li data-week="3"><div><time datetime="2027-01-30">30 Jan</time><span class="wk">Week 3</span></div><div><h3>Inside the serving engine</h3><p>What happens inside vLLM when requests pile up: the KV (key–value) cache that holds each conversation’s memory, PagedAttention, continuous batching and prefix caching. In the lab you tune the engine and chart the trade-off between speed per user and total throughput.</p><div class="week-actions" aria-live="polite"></div></div></li>
+        <li data-week="4"><div><time datetime="2027-02-06">6 Feb</time><span class="wk">Week 4</span></div><div><h3>Choosing a serving engine</h3><p>vLLM vs SGLang, and where TensorRT-LLM fits. What makes a benchmark fair (same model, hardware and workload, warm-up, repeated runs). You test both engines on chat, long documents and agent traffic, and pick one with the numbers to back it.</p><div class="week-actions" aria-live="polite"></div></div></li>
+        <li data-week="5"><div><time datetime="2027-02-13">13 Feb</time><span class="wk">Week 5</span></div><div><h3>Making models faster and cheaper</h3><p>Quantization (FP8, INT8, INT4) shrinks a model so it reads less memory per token and leaves room for more users. Speculative decoding lets a small model draft answers that the big model checks. You try both and measure speed, memory and quality.</p><div class="week-actions" aria-live="polite"></div></div></li>
+        <li data-week="6"><div><time datetime="2027-02-20">20 Feb</time><span class="wk">Week 6</span></div><div><h3>Inference on Kubernetes</h3><p>How Kubernetes sees and schedules GPUs: the device plugin, the GPU Operator and ways to share a GPU. Cold starts, and why CPU-based autoscaling fails for LLMs. You move your deployment onto Kubernetes and autoscale it with KEDA based on how many requests are waiting.</p><div class="week-actions" aria-live="polite"></div></div></li>
+        <li data-week="7"><div><time datetime="2027-02-27">27 Feb</time><span class="wk">Week 7</span></div><div><h3>Scaling past one GPU</h3><p>What to do when a model is too big for one GPU, or one GPU isn’t fast enough. Tensor, pipeline and data parallelism, how GPUs talk to each other, and disaggregated serving, where prompt reading and answer writing run on separate machines, as in llm-d and NVIDIA Dynamo.</p><div class="week-actions" aria-live="polite"></div></div></li>
+        <li data-week="8"><div><time datetime="2027-03-06">6 Mar</time><span class="wk">Week 8</span></div><div><h3>Running it in production</h3><p>The metrics that matter (time to first token, tokens per second, queue depth, GPU use), dashboards with Prometheus and Grafana, SLOs (service level objectives) for an LLM service, and your cost per million tokens. You finish with a monitored, benchmarked deployment you can show off.</p><div class="week-actions" aria-live="polite"></div></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="speakers" class="who" aria-labelledby="speakers-h">
+    <div class="wrap">
+      <h2 id="speakers-h">Speakers</h2>
+      <p class="intro measure">Each week is led by an engineer who does this work every day. Some weeks also open with a Partner Spotlight: a short talk from an engineer at an African company running AI in production, on what they build and the skills they look for.</p>
+      <ul class="speakers" id="speaker-list">
+        <!-- Filled from SESSIONS at the bottom of this page -->
+      </ul>
+    </div>
+  </section>
+
+  <section id="sessions" aria-labelledby="sessions-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="sessions-h">Register and watch</h2>
+        <p class="intro">Every session has its own registration link, and every recording goes up after the session.</p>
+      </div>
+      <div class="next" id="next-session">
+        <p class="label">Next session</p>
+        <p class="next-title" id="next-title">16 Jan: GPU hardware and your first deployment</p>
+        <div class="week-actions" id="next-actions"></div>
+        <p class="note">Links are also shared in the <a href="https://ocgroups.dev/cncf/group/b5yznbu">CNCG Kaduna group</a> as they open.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="who" class="who plain" aria-labelledby="who-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="who-h">Who it’s for</h2>
+      </div>
+      <div class="measure">
+        <p>Cloud, DevOps, SRE (site reliability) and platform engineers who are comfortable with Linux, containers and Kubernetes. If you don’t have that background yet but think you can catch up, we’re happy to have you too.</p>
+        <ul>
+          <li>No machine learning or CUDA background needed.</li>
+          <li>You’ll need GPU access for the labs. We’re working on GPU credits for learners, but plan to bring your own until that’s confirmed.</li>
+          <li>It’s free, and every session is online.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="join dark" aria-labelledby="join-h">
+    <div class="wrap">
+      <div>
+        <h2 id="join-h">Join CNCG Kaduna to get the links</h2>
+        <p class="intro measure">Everything for the bootcamp goes out through the CNCG Kaduna community page.</p>
+        <ol class="steps measure">
+          <li>Join the Cloud Native Kaduna group on the CNCF community platform.</li>
+          <li>We’ll share a link to register for each Saturday session there.</li>
+          <li>Recordings go up there too, so you can catch up on any week you miss.</li>
+        </ol>
+      </div>
+      <div class="side">
+        <a class="btn" href="https://ocgroups.dev/cncf/group/b5yznbu">Join CNCG Kaduna</a>
+        <a class="text" href="https://x.com/CNCFKaduna">Follow @CNCFKaduna on X</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Organised by CNCG Kaduna, a Cloud Native Computing Foundation community group. Questions: <a href="mailto:cloudnativekaduna@gmail.com">cloudnativekaduna@gmail.com</a></p>
+    <p><a href="https://github.com/cncfkaduna/ai-infra-bootcamp">Bootcamp labs on GitHub</a></p>
+  </div>
+</footer>
+
+
+<script>
+/*
+  EDIT HERE. One entry per Saturday.
+  - speaker / role: leave "" until the speaker is confirmed and happy to be named.
+  - photo: optional, e.g. "/assets/speakers/elizabeth.jpg" (square works best).
+  - register: the session's registration link once it is open.
+  - recording: the recording link once it is up.
+*/
+const SESSIONS = [
+  { date: "2027-01-16", title: "GPU hardware and your first deployment", speaker: "", role: "", photo: "", register: "", recording: "" },
+  { date: "2027-01-23", title: "How LLMs generate tokens",               speaker: "", role: "", photo: "", register: "", recording: "" },
+  { date: "2027-01-30", title: "Inside the serving engine",              speaker: "", role: "", photo: "", register: "", recording: "" },
+  { date: "2027-02-06", title: "Choosing a serving engine",              speaker: "", role: "", photo: "", register: "", recording: "" },
+  { date: "2027-02-13", title: "Making models faster and cheaper",       speaker: "", role: "", photo: "", register: "", recording: "" },
+  { date: "2027-02-20", title: "Inference on Kubernetes",                speaker: "", role: "", photo: "", register: "", recording: "" },
+  { date: "2027-02-27", title: "Scaling past one GPU",                   speaker: "", role: "", photo: "", register: "", recording: "" },
+  { date: "2027-03-06", title: "Running it in production",               speaker: "", role: "", photo: "", register: "", recording: "" }
+];
+
+(function () {
+  const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const isPast = d => new Date(d + "T23:59:59") < today;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const link = (href, text, cls) => { const a = el("a", cls, text); a.href = href; a.rel = "noopener"; return a; };
+
+  function actions(s, i, box) {
+    box.textContent = "";
+    if (s.recording) box.append(link(s.recording, "Watch the recording", "btn small line"));
+    if (!isPast(s.date)) {
+      if (s.register) box.append(link(s.register, "Register for week " + (i + 1), "btn small"));
+      else box.append(el("span", "status", "Registration link coming soon"));
+    } else if (!s.recording) {
+      box.append(el("span", "status", "Recording coming soon"));
+    }
+  }
+
+  SESSIONS.forEach((s, i) => {
+    const box = document.querySelector('[data-week="' + (i + 1) + '"] .week-actions');
+    if (box) actions(s, i, box);
+  });
+
+  const list = document.getElementById("speaker-list");
+  SESSIONS.forEach((s, i) => {
+    const li = el("li");
+    let photo;
+    if (s.photo) { photo = el("img", "photo"); photo.src = s.photo; photo.alt = s.speaker; photo.width = 88; photo.height = 88; }
+    else { photo = el("div", "photo", s.speaker ? s.speaker.trim()[0].toUpperCase() : "?"); photo.setAttribute("aria-hidden", "true"); }
+    li.append(photo, el("p", "when", "Week " + (i + 1) + ", " + fmt(s.date)),
+              el("p", "name", s.speaker || "To be announced"));
+    if (s.role) li.append(el("p", "role", s.role));
+    li.append(el("p", "topic", s.title));
+    list.append(li);
+  });
+
+  const nextIdx = SESSIONS.findIndex(s => !isPast(s.date));
+  const box = document.getElementById("next-session");
+  if (nextIdx === -1) {
+    document.getElementById("next-title").textContent = "The bootcamp has finished. All 8 recordings are above.";
+    document.querySelector("#next-session .label").textContent = "That’s a wrap";
+  } else {
+    const s = SESSIONS[nextIdx];
+    document.getElementById("next-title").textContent = fmt(s.date) + ": " + s.title;
+    actions(s, nextIdx, document.getElementById("next-actions"));
+  }
+})();
+</script>
+</body>
+</html>
